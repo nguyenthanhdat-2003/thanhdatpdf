@@ -1,0 +1,110 @@
+:root {
+  --steel: #dfe3e8;      /* the invoice's own header grey */
+  --desk: #c9d1db;
+  --panel: #f6f8fa;
+  --ink: #18202e;
+  --muted: #5d6878;
+  --sky: #3d5a9e;        /* pulled from the logo */
+  --line: #c3cbd6;
+  --display: 'Familjen Grotesk', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--desk); color: var(--ink); font: 14px/1.45 var(--display); min-height: 100vh; }
+.mono { font-family: var(--mono); }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 24px; background: var(--ink); color: var(--steel); }
+.brand { font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+.brand span { color: var(--sky); margin: 0 2px; filter: brightness(1.6); }
+.bar-actions { display: flex; gap: 8px; }
+
+button, .file { font: 600 13px var(--display); border-radius: 6px; padding: 9px 16px; cursor: pointer; border: 1px solid transparent; }
+.primary { background: var(--sky); color: #fff; }
+.primary:hover { background: #2f4a88; }
+.ghost { background: transparent; color: inherit; border-color: currentColor; opacity: .85; }
+.ghost:hover { opacity: 1; }
+.small { padding: 6px 10px; font-size: 12px; }
+.wide { width: 100%; border-style: dashed; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+/* layout */
+.desk { display: grid; grid-template-columns: minmax(340px, 440px) 1fr; min-height: calc(100vh - 58px); }
+.editor { background: var(--panel); border-right: 1px solid var(--line); padding: 8px 20px 40px;
+  height: calc(100vh - 58px); overflow-y: auto; position: sticky; top: 58px; }
+fieldset { border: 0; border-bottom: 1px solid var(--line); margin: 0; padding: 18px 0; }
+legend { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--sky); padding: 0; margin-bottom: 10px; float: left; width: 100%; }
+fieldset > label, fieldset > div { clear: both; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+input, textarea { font: 13px/1.4 var(--mono); color: var(--ink); background: #fff; border: 1px solid var(--line);
+  border-radius: 5px; padding: 7px 9px; width: 100%; resize: vertical; }
+input:focus, textarea:focus { border-color: var(--sky); outline: none; box-shadow: 0 0 0 3px rgb(61 90 158 / .15); }
+.grid2, .grid3 { display: grid; gap: 10px; clear: both; }
+.grid2 { grid-template-columns: 2fr 1fr; }
+.grid3 { grid-template-columns: 1fr 1.3fr 1.3fr; }
+.logo-row { display: flex; align-items: center; gap: 10px; }
+.logo-row img { width: 44px; height: 44px; object-fit: contain; border: 1px solid var(--line); background: #fff; }
+.file { border-color: var(--ink); background: #fff; color: var(--ink); margin: 0; font-size: 12px; padding: 6px 10px; }
+.file input { display: none; }
+.logo-row .ghost { color: var(--muted); }
+
+.item { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 0 8px; align-items: end; clear: both;
+  padding: 12px; margin-bottom: 10px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.item .span2 { grid-column: 1 / -1; }
+.remove { margin-bottom: 10px; padding: 7px 10px; background: none; color: #a3352b; border-color: #e3c4c0; }
+.remove:hover { background: #fbeeec; }
+
+/* preview stage */
+.stage { padding: 20px 32px 48px; min-width: 0; }
+.stage-meta { display: flex; justify-content: space-between; max-width: 210mm; margin: 0 auto 10px;
+  font: 12px var(--mono); color: var(--muted); }
+.stage-meta #grand { color: var(--ink); font-weight: 600; }
+.paper-wrap { max-width: 210mm; margin: 0 auto; }
+.invoice { width: 210mm; min-height: 297mm; transform-origin: top left; box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 18px 40px -12px rgb(24 32 46 / .35); }
+
+/* the invoice itself — mirrors 22.pdf */
+.invoice { background: #fff; color: #111; font: 11.5pt/1.5 Lato, sans-serif; padding: 14mm 12mm 12mm; position: relative; }
+.inv-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 13mm; }
+.inv-brand { display: flex; align-items: center; gap: 10px; font-size: 17pt; }
+.inv-brand img { width: 20mm; height: 20mm; object-fit: contain; border: 1px solid #999; }
+.inv-title { text-align: right; color: #555; font-size: 9.5pt; line-height: 1.9; }
+.inv-title h1 { font: 400 28pt/1.1 Lato, sans-serif; color: #111; margin: 0 0 8px; }
+.inv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-bottom: 16mm; }
+.inv-parties h3 { font-size: 11.5pt; font-weight: 900; margin: 0; }
+.contact { margin-top: 4px; }
+.inv-table { width: 100%; border-collapse: collapse; }
+.inv-table th { background: var(--steel); text-align: left; font-size: 9.5pt; font-weight: 700; color: #333; padding: 5.5mm 1.5mm; }
+.inv-table td { padding: 7mm 1.5mm 5mm; vertical-align: top; border-bottom: 1px solid #ccc; }
+.inv-table td:not(:first-child) { padding-top: 10mm; }
+.inv-table td strong { font-weight: 900; }
+.inv-table .desc { color: #555; font-size: 9.5pt; line-height: 1.4; }
+.inv-table .r { text-align: right; }
+.inv-summary { width: 77mm; margin: 5mm 0 0 auto; }
+.sum-head { display: flex; justify-content: space-between; align-items: center; background: var(--steel); border-radius: 4px;
+  padding: 2.5mm 3mm; margin-bottom: 3mm; font-size: 13pt; font-weight: 900; color: #444; }
+.sum-head svg { width: 11mm; color: #444; fill: currentColor; }
+.sum-row { display: flex; justify-content: space-between; line-height: 2; }
+.inv-page { position: absolute; right: 12mm; bottom: 10mm; font-size: 9.5pt; }
+
+/* mobile */
+@media (max-width: 820px) {
+  .desk { grid-template-columns: 1fr; }
+  .editor { position: static; height: auto; border-right: 0; padding: 8px 16px 24px; }
+  .stage { padding: 16px; }
+  .bar { padding: 10px 16px; }
+  .bar .ghost { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* export: only the sheet, at true A4 */
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .bar, .editor, .stage-meta { display: none !important; }
+  .desk, .stage { display: block; padding: 0; min-height: 0; }
+  .paper-wrap { height: auto !important; max-width: none; }
+  .invoice { transform: none !important; box-shadow: none; height: 297mm; overflow: hidden;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

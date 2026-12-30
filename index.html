@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">Invoice<span>/</span>editor</div>
+  <div class="bar-actions">
+    <button type="button" id="reset" class="ghost">Khôi phục bản gốc</button>
+    <button type="button" id="export" class="primary">Xuất PDF</button>
+  </div>
+</header>
+
+<main class="desk">
+  <form id="editor" class="editor" autocomplete="off">
+    <fieldset>
+      <legend>Hoá đơn</legend>
+      <div class="grid3">
+        <label>Số hoá đơn<input name="number"></label>
+        <label>Ngày phát hành<input type="date" name="issued"></label>
+        <label>Hạn thanh toán<input type="date" name="due"></label>
+      </div>
+      <div class="grid2">
+        <label>Tên hiển thị (header)<input name="brandName"></label>
+        <label>Ký hiệu tiền tệ<input name="currency" maxlength="4"></label>
+      </div>
+      <div class="logo-row">
+        <img id="logoThumb" alt="Logo hiện tại">
+        <label class="file">Đổi logo<input type="file" id="logoFile" accept="image/*"></label>
+        <button type="button" id="logoRemove" class="ghost small">Bỏ logo</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>From — người gửi</legend>
+      <label>Thông tin (mỗi dòng một dòng)<textarea name="fromLines" rows="5"></textarea></label>
+      <label>Liên hệ<textarea name="fromContact" rows="2"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>To — người nhận</legend>
+      <label>Thông tin<textarea name="toLines" rows="4"></textarea></label>
+      <label>Liên hệ<textarea name="toContact" rows="2"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Sản phẩm</legend>
+      <div id="items"></div>
+      <button type="button" id="addItem" class="ghost wide">+ Thêm dòng</button>
+    </fieldset>
+  </form>
+
+  <section class="stage" aria-label="Xem trước hoá đơn">
+    <div class="stage-meta"><span>A4 · xem trước</span><span id="grand" class="mono"></span></div>
+    <div class="paper-wrap" id="paperWrap">
+      <article class="invoice" id="invoice"></article>
+    </div>
+  </section>
+</main>
+
+<template id="itemTpl">
+  <div class="item">
+    <label class="span2">Tên<input data-k="name"></label>
+    <label class="span2">Mô tả<textarea data-k="desc" rows="2"></textarea></label>
+    <label>SL<input data-k="qty" type="number" min="0" step="any"></label>
+    <label>Đơn giá<input data-k="price" type="number" min="0" step="0.01"></label>
+    <label>Thuế %<input data-k="tax" type="number" min="0" step="any" placeholder="0"></label>
+    <button type="button" class="remove" aria-label="Xoá dòng">Xoá</button>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
